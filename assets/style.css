@@ -1,0 +1,168 @@
+/* ZahlenAtlas – Landing Page. Keine externen Schriften, kein CDN.
+   Hell/Dunkel: folgt dem System (prefers-color-scheme); eine Wahl über den Umschalter
+   setzt data-theme="light|dark" am <html> und wird nur lokal im Browser (localStorage) gespeichert. */
+:root {
+  color-scheme: light;
+  --bg: #F4F4F2;
+  --card: #FFFFFF;
+  --text: #1F1F1F;
+  --muted: #5A5A5A;
+  --line: #DCDCD8;
+  --navy: #1B2D5B;
+  --red: #D2322D;
+  --link: #1B2D5B;
+  --link-hover: #D2322D;
+  --btn-bg: #1B2D5B;
+  --btn-text: #FFFFFF;
+  --btn-hover: #2A4480;
+  --pill-bg: #E6E6E2;
+  --pill-live-bg: #FBE3E2;
+  --pill-live-text: #A3221E;
+  --todo: #FFF3C4;
+  --radius: 10px;
+}
+/* Dunkel, wenn ausdrücklich gewählt … */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0F1A33;
+  --card: #17254A;
+  --text: #ECEEF3;
+  --muted: #AEB6C8;
+  --line: #2B3A63;
+  --navy: #ECEEF3;
+  --red: #FF5A50;
+  --link: #9DBBFF;
+  --link-hover: #FF8A82;
+  --btn-bg: #FF5A50;
+  --btn-text: #0F1A33;
+  --btn-hover: #FF7A72;
+  --pill-bg: #24345F;
+  --pill-live-bg: #4A2033;
+  --pill-live-text: #FFB3AE;
+  --todo: #5C4A10;
+}
+/* … oder wenn das System dunkel ist und keine Wahl getroffen wurde */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0F1A33;
+    --card: #17254A;
+    --text: #ECEEF3;
+    --muted: #AEB6C8;
+    --line: #2B3A63;
+    --navy: #ECEEF3;
+    --red: #FF5A50;
+    --link: #9DBBFF;
+    --link-hover: #FF8A82;
+    --btn-bg: #FF5A50;
+    --btn-text: #0F1A33;
+    --btn-hover: #FF7A72;
+    --pill-bg: #24345F;
+    --pill-live-bg: #4A2033;
+    --pill-live-text: #FFB3AE;
+    --todo: #5C4A10;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+a { color: var(--link); }
+a:hover { color: var(--link-hover); }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; background: var(--card); padding: 6px 10px; z-index: 10; }
+
+/* Logo: helle bzw. dunkle Fassung je nach Modus */
+.logo img { display: block; height: 44px; width: auto; }
+.logo .on-dark { display: none; }
+:root[data-theme="dark"] .logo .on-light { display: none; }
+:root[data-theme="dark"] .logo .on-dark { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo .on-light { display: none; }
+  :root:not([data-theme="light"]) .logo .on-dark { display: block; }
+}
+
+/* Kopf */
+header.site { border-bottom: 1px solid var(--line); background: var(--bg); }
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
+header.site nav { display: flex; align-items: center; }
+header.site nav a { color: var(--text); text-decoration: none; margin-left: 18px; font-size: 15px; }
+header.site nav a:hover { color: var(--red); }
+.theme-toggle {
+  margin-left: 18px; width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--card); color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+}
+.theme-toggle[hidden] { display: none; }
+.theme-toggle:hover { border-color: var(--red); }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .moon { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .sun { display: none; }
+  :root:not([data-theme="light"]) .theme-toggle .moon { display: block; }
+}
+
+/* Einstieg */
+.hero { padding: 56px 0 28px; }
+.hero .btn-note { margin: 12px 0 0; max-width: 560px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.kicker { color: var(--red); font-weight: 700; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 10px; }
+h1 { font-size: clamp(28px, 4.4vw, 42px); line-height: 1.2; margin: 0 0 18px; max-width: 22ch; color: var(--navy); }
+.lead { font-size: clamp(17px, 2vw, 19px); max-width: 62ch; margin: 0 0 22px; }
+.quote { border-left: 4px solid var(--red); padding: 4px 0 4px 16px; font-size: 19px; font-style: italic; color: var(--muted); margin: 0 0 26px; max-width: 60ch; }
+.btn { display: inline-block; background: var(--btn-bg); color: var(--btn-text); text-decoration: none; padding: 12px 22px; border-radius: 8px; font-weight: 600; }
+.btn:hover, .btn:focus { background: var(--btn-hover); color: var(--btn-text); }
+.btn .ext { font-weight: 400; opacity: .85; }
+
+h2 { font-size: 24px; margin: 0 0 16px; color: var(--navy); }
+section { padding: 30px 0; }
+
+/* Karten */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.card h3 { margin: 6px 0 6px; font-size: 19px; color: var(--navy); }
+.card p { margin: 0 0 12px; color: var(--muted); font-size: 16px; }
+.card.main { border-top: 4px solid var(--red); grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px 24px; }
+.card.main p { color: var(--text); margin: 0; }
+.card.soon { background: transparent; border-style: dashed; }
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 99px; background: var(--pill-bg); color: var(--muted); }
+.pill.live { background: var(--pill-live-bg); color: var(--pill-live-text); }
+
+/* Grundsätze / Quellen */
+.principles { list-style: none; padding: 0; margin: 0; }
+.principles li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
+.principles b { display: block; margin-bottom: 4px; color: var(--navy); }
+.sources { margin: 0; padding-left: 20px; }
+.sources li { margin-bottom: 6px; }
+.note { font-size: 15px; color: var(--muted); max-width: 70ch; }
+
+/* Fuß */
+footer.site { border-top: 1px solid var(--line); margin-top: 30px; padding: 22px 0 34px; font-size: 15px; color: var(--muted); }
+footer.site .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
+footer.site a { color: var(--muted); margin-right: 16px; }
+
+/* Rechtstexte */
+.legal { max-width: 980px; margin: 0 auto; padding: 40px 20px 20px; }
+.legal h1 { font-size: 32px; max-width: none; }
+.legal h2 { font-size: 20px; margin: 28px 0 8px; }
+.legal p, .legal li { max-width: 70ch; }
+.todo { background: var(--todo); padding: 0 3px; border-radius: 3px; }
+
+@media (max-width: 480px) { header.site nav a { display: none; } }
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  header.site nav a { margin-left: 12px; font-size: 14px; }
+  .logo img { height: 36px; }
+  .hero { padding: 34px 0 16px; }
+  .card.main { grid-template-columns: 1fr; }
+  .card.main .btn { justify-self: start; }
+}
