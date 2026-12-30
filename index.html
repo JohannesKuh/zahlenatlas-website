@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ZahlenAtlas – Zahlen. Fakten. Deutschland.</title>
-  <meta name="description" content="Der ZahlenAtlas bereitet amtliche offene Daten über Deutschland verständlich und nachprüfbar auf. Erster Themen-Atlas: Der Haushaltsatlas zu Schulden und Haushaltslage von Bund und 16 Ländern.">
+  <meta name="description" content="Der ZahlenAtlas bereitet amtliche offene Daten über Deutschland verständlich und nachprüfbar auf. Haushaltsatlas zu Schulden und Haushaltslage, Migrationsatlas zu Zu- und Abwanderung, Asyl und Abschiebungen.">
   <link rel="canonical" href="https://zahlenatlas.de/">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#F4F4F2" media="(prefers-color-scheme: light)">
@@ -15,7 +15,7 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="ZahlenAtlas">
   <meta property="og:title" content="ZahlenAtlas – Zahlen. Fakten. Deutschland.">
-  <meta property="og:description" content="Amtliche offene Daten über Deutschland, verständlich aufbereitet. Jede Zahl mit Quelle und Stand. Erster Themen-Atlas: Der Haushaltsatlas.">
+  <meta property="og:description" content="Amtliche offene Daten über Deutschland, verständlich aufbereitet. Jede Zahl mit Quelle und Stand. Mit Haushaltsatlas und Migrationsatlas.">
   <meta property="og:url" content="https://zahlenatlas.de/">
   <meta property="og:image" content="https://zahlenatlas.de/assets/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -69,7 +69,7 @@
           Der ZahlenAtlas bereitet <strong>amtliche Daten</strong> übersichtlich auf, nennt zu jeder Zahl
           <strong>Quelle und Stand</strong> und erklärt, woran man sie messen kann. Das Urteil bleibt Ihnen überlassen.
         </p>
-        <a class="btn" href="https://zahlenatlas.streamlit.app/" rel="noopener">Zum Haushaltsatlas <span class="ext">→</span></a>
+        <a class="btn" href="https://zahlenatlas.streamlit.app/" rel="noopener">Zu den Atlanten <span class="ext">→</span></a>
         <p class="btn-note">Nach längerer Pause kann der Start einen Moment dauern. Erscheint eine englische Seite,
           klicken Sie bitte auf <span lang="en">„Yes, get this app back up!“</span></p>
       </section>
@@ -81,25 +81,27 @@
             <div>
               <span class="pill live">online</span>
               <h3>Haushaltsatlas</h3>
-              <p>Schulden, Zinslast und die Kennziffern des Stabilitätsrats für den Bund und alle 16 Länder:
-                Im Zeitverlauf, im Ländervergleich und gemessen an den Schwellenwerten des Stabilitätsrats.</p>
+              <p>Schulden, Zinsen und Finanzlage von Bund und Ländern<br>Wie solide wirtschaftet Ihr Bundesland?</p>
             </div>
-            <a class="btn" href="https://zahlenatlas.streamlit.app/" rel="noopener">Atlas öffnen <span class="ext">→</span></a>
+            <a class="btn" href="https://zahlenatlas.streamlit.app/haushalt" rel="noopener" aria-label="Haushaltsatlas öffnen">Atlas öffnen <span class="ext">→</span></a>
           </article>
-          <article class="card soon">
-            <span class="pill">in Vorbereitung</span>
-            <h3>Migrationsatlas</h3>
-            <p>Migration nach Deutschland in amtlichen Zahlen.</p>
+          <article class="card main">
+            <div>
+              <span class="pill live">online</span>
+              <h3>Migrationsatlas</h3>
+              <p>Zuwanderung, Asyl und Abschiebungen in amtlichen Zahlen<br>Wer kommt, wer geht und warum?</p>
+            </div>
+            <a class="btn" href="https://zahlenatlas.streamlit.app/migration" rel="noopener" aria-label="Migrationsatlas öffnen">Atlas öffnen <span class="ext">→</span></a>
           </article>
           <article class="card soon">
             <span class="pill">in Vorbereitung</span>
             <h3>Kriminalitätsatlas</h3>
-            <p>Die polizeiliche Kriminalstatistik im Ländervergleich.</p>
+            <p>Straftaten und Aufklärung im Ländervergleich<br>Wie sicher lebt es sich in Ihrem Bundesland?</p>
           </article>
           <article class="card soon">
             <span class="pill">in Vorbereitung</span>
             <h3>Wahlatlas</h3>
-            <p>Wahlen in Bund und Ländern im Überblick.</p>
+            <p>Umfragen und Ergebnisse in Bund und Ländern<br>Wer liegt vorn?</p>
           </article>
         </div>
         <p class="note">Die Atlanten laufen als Web-App auf Streamlit Community Cloud. Mit dem Klick verlassen Sie zahlenatlas.de;
@@ -109,9 +111,9 @@
       <section aria-labelledby="h-grundsaetze">
         <h2 id="h-grundsaetze">Grundsätze</h2>
         <ul class="principles grid">
-          <li><b>Amtliche Quellen.</b> Statistisches Bundesamt (Destatis), Stabilitätsrat und Bundesministerium der Finanzen. Mit jedem neuen Atlas kommen weitere hinzu.</li>
-          <li><b>Jede Zahl mit Quelle und Stand.</b> Berechnungen werden nachvollziehbar dokumentiert, die Daten stehen als CSV zum Download bereit.</li>
-          <li><b>Maßstäbe statt Meinungen.</b> Bewertet wird nach klaren Schwellen und Regeln, nicht nach Gefühl.</li>
+          <li><b>Amtliche Quellen.</b> Alle Zahlen stammen von Behörden, Regierung und Parlamenten.</li>
+          <li><b>Jede Zahl mit Quelle und Stand.</b> Berechnungen werden nachvollziehbar dokumentiert, die Daten stehen zum Download bereit.</li>
+          <li><b>Maßstäbe statt Meinungen.</b> Bewertet wird nur nach amtlichen Schwellen und Regeln. Wo es keine gibt, stehen die Zahlen für sich.</li>
         </ul>
         <p class="note">Der ZahlenAtlas ist ein unabhängiges, privates Projekt. Er ist kein offizielles Angebot einer Behörde
           und nicht verbunden mit dem Deutschlandatlas des Bundes oder den Statistischen Ämtern. Maßgeblich sind stets
